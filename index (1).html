@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Calc</title>
+    <style>
+        /* Estilização Retro / Cyberpunk */
+        :root {
+            --bg-color: #1a1a2e;
+            --calc-bg: #16213e;
+            --accent: #e94560;
+            --display-bg: #0f3460;
+            --text-color: #00fff5;
+            --btn-shadow: #000;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .calculator {
+            background-color: var(--calc-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 10px 10px 0px var(--btn-shadow);
+            border: 3px solid var(--accent);
+            width: 100%;
+            max-width: 320px; /* Tamanho ideal para celular */
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            background-color: var(--display-bg);
+            border: 2px inset var(--accent);
+            color: var(--text-color);
+            text-align: right;
+            font-size: 2rem;
+            padding: 10px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--text-color);
+            overflow: hidden;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 20px 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: var(--calc-bg);
+            color: white;
+            border: 2px solid var(--text-color);
+            border-radius: 5px;
+            box-shadow: 4px 4px 0px var(--btn-shadow);
+            transition: all 0.1s;
+        }
+
+        button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--btn-shadow);
+        }
+
+        .operator {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .equal {
+            grid-column: span 2;
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .clear {
+            grid-column: span 2;
+            color: #ffcc00;
+            border-color: #ffcc00;
+        }
+
+        /* Ajuste para telas muito pequenas */
+        @media (max-height: 500px) {
+            button { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div id="display">0</div>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">CLEAR</button>
+        <button class="operator" onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="append('/')">/</button>
+        
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">x</button>
+        
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">-</button>
+        
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+        
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function append(value) {
+        if (display.innerText === '0') {
+            display.innerText = value;
+        } else {
+            display.innerText += value;
+        }
+    }
+
+    function clearDisplay() {
+        display.innerText = '0';
+    }
+
+    function deleteLast() {
+        if (display.innerText.length > 1) {
+            display.innerText = display.innerText.slice(0, -1);
+        } else {
+            display.innerText = '0';
+        }
+    }
+
+    function calculate() {
+        try {
+            // eval é usado aqui para simplicidade, mas em apps complexos deve ser evitado.
+            display.innerText = eval(display.innerText);
+        } catch {
+            display.innerText = "Error";
+            setTimeout(clearDisplay, 1500);
+        }
+    }
+</script>
+
+</body>
+</html>
